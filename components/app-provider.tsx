@@ -55,50 +55,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const startExit = useCallback(() => setLoaded(true), [])
 
   useEffect(() => {
-    // Lenis' built-in observer resizes synchronously inside the callback, which
-    // triggers "ResizeObserver loop completed with undelivered notifications".
-    // Resizing is deferred to the next frame instead.
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      autoResize: false,
     })
     lenisRef.current = lenis
     lenis.stop()
-
-    let resizeFrame = 0
-    const scheduleResize = () => {
-      cancelAnimationFrame(resizeFrame)
-      resizeFrame = requestAnimationFrame(() => lenis.resize())
-    }
-    const observer = new ResizeObserver(scheduleResize)
-    observer.observe(document.documentElement)
-    observer.observe(document.body)
-    window.addEventListener('resize', scheduleResize)
-
     let frame = requestAnimationFrame(function raf(time) {
       lenis.raf(time)
       frame = requestAnimationFrame(raf)
     })
     return () => {
       cancelAnimationFrame(frame)
-      cancelAnimationFrame(resizeFrame)
-      observer.disconnect()
-      window.removeEventListener('resize', scheduleResize)
       lenis.destroy()
     }
-  }, [])
-
-  useEffect(() => {
-    // Browsers report this loop warning for harmless layout feedback (e.g.
-    // framer-motion's scroll tracking); it is not a real failure.
-    const onError = (event: ErrorEvent) => {
-      if (event.message?.includes('ResizeObserver loop')) {
-        event.stopImmediatePropagation()
-      }
-    }
-    window.addEventListener('error', onError)
-    return () => window.removeEventListener('error', onError)
   }, [])
 
   useEffect(() => {
