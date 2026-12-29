@@ -27,7 +27,7 @@ export function Hero() {
           text={site.title}
           when={loaded}
           delay={0.6}
-          className="max-w-[16rem] text-sm uppercase tracking-[0.18em] text-muted-foreground md:max-w-none md:text-base"
+          className="max-w-[16rem] text-sm uppercase tracking-[0.18em] text-foreground/85 md:max-w-none md:text-base"
         />
       </div>
 
@@ -35,18 +35,22 @@ export function Hero() {
         initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
         animate={loaded ? { clipPath: 'inset(0% 0% 0% 0%)' } : {}}
         transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1], delay: 0.3 }}
-        className="absolute right-[5vw] top-[16vh] z-0 aspect-[4/5] w-[58vw] max-w-[30rem] overflow-hidden md:right-[10vw] md:top-[12vh] md:w-[26vw]"
+        className="absolute inset-0 z-0 overflow-hidden"
       >
         <motion.div style={{ y: portraitY }} className="absolute inset-x-0 -top-[10%] h-[120%]">
           <Image
-            src="/images/portrait.png"
-            alt="Editorial portrait placeholder for Dina Fitriani"
+            src="/images/hero.jpg"
+            alt="Portrait of Dina Fitriani smiling, wearing a black shirt against a light wall"
             fill
             priority
-            sizes="(min-width: 768px) 26vw, 58vw"
-            className="object-cover"
+            sizes="100vw"
+            className="object-cover object-[52%_25%]"
           />
         </motion.div>
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/25 to-background/90"
+        />
       </motion.div>
 
       <div className="relative z-10 mt-[38vh] md:mt-[30vh]">
