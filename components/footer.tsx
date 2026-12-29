@@ -6,7 +6,7 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { MaskWords } from '@/components/reveal'
 import { RoundButton } from '@/components/round-button'
 import { TransitionLink } from '@/components/transition-link'
-import { navItems, site, socials } from '@/lib/site'
+import { navItems, site, socials, whatsappHref, whatsappLabel } from '@/lib/site'
 
 export function Footer({ showCta = true }: { showCta?: boolean }) {
   const ref = useRef<HTMLElement>(null)
@@ -58,6 +58,13 @@ export function Footer({ showCta = true }: { showCta?: boolean }) {
             className="rounded-full border px-6 py-3 text-base transition-colors duration-300 hover:bg-foreground hover:text-background md:px-8 md:py-4 md:text-lg"
           >
             {site.email}
+          </a>
+          <a
+            href={whatsappHref}
+            {...(site.whatsapp.number ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="rounded-full border px-6 py-3 text-base transition-colors duration-300 hover:bg-foreground hover:text-background md:px-8 md:py-4 md:text-lg"
+          >
+            {whatsappLabel}
           </a>
           <a
             href={site.linkedin}
