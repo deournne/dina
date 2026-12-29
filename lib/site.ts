@@ -6,7 +6,7 @@ export const site = {
   email: 'hello@dinafitriani.com',
   linkedin: 'https://www.linkedin.com/',
   // Country code + number, e.g. '+62 812 3456 7890'. Leave `number` empty until you have it.
-  whatsapp: { number: '', display: '' },
+  whatsapp: { number: '+6285110547955', display: '+62 851 1054 7955' },
   cv: '#',
   tagline:
     'Helping brands connect ideas, people, and business goals through marketing, strategy, and creative thinking.',
