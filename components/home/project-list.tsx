@@ -28,7 +28,7 @@ export function ProjectList({ heading = true }: { heading?: boolean }) {
       )}
 
       <ul className="grid gap-x-[3vw] gap-y-20 md:grid-cols-2">
-        {projects.map((p, i) => (
+        {projects.filter((p) => p.featured).map((p, i) => (
           <li key={p.slug} className={cn(i % 2 === 1 && 'md:mt-40')}>
             <TransitionLink
               href={`/work/${p.slug}`}
